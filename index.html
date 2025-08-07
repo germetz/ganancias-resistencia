@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquidar Ganancias - Municipalidad de Resistencia</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fa; color: #333; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 100vh;
+      background: #12263a;
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .sidebar h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      padding: 8px 0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .sidebar ul li:hover {
+      color: #1f8ef1;
+    }
+    .main {
+      margin-left: 260px;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 { color: #1f8ef1; }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .btn {
+      background: #1f8ef1;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+    .btn:hover {
+      background: #0f7ae5;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>MUNICIPALIDAD DE RESISTENCIA</h2>
+    <ul>
+      <li>Dashboard Ganancias</li>
+      <li><strong>Liquidar Ganancias</strong></li>
+      <li>Consulta Ganancias</li>
+      <li>ParámetrosGanancias</li>
+      <li>Liquidación Individual</li>
+      <li>Resumen General</li>
+      <li>Declaración Jurada</li>
+    </ul>
+  </div>
+  <div class="main">
+    <h1>Liquidar Ganancias</h1>
+    <div class="form-group">
+      <label for="periodo">Período (AAAAMM)</label>
+      <input type="text" id="periodo" placeholder="202508">
+    </div>
+    <div class="form-group">
+      <label for="agente">ID Agente (opcional)</label>
+      <input type="text" id="agente">
+    </div>
+    <button class="btn" onclick="liquidar()">Liquidar</button>
+    <button class="btn" onclick="exportar()">Exportar</button>
+    <button class="btn" onclick="definitivizar()">Definitivizar Todas</button>
+
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th>ID Agente</th>
+          <th>Nombre</th>
+          <th>Bruta</th>
+          <th>Deducciones</th>
+          <th>Neta</th>
+          <th>Impuesto</th>
+          <th>Saldo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Juan Pérez</td>
+          <td>$500.000</td>
+          <td>$200.000</td>
+          <td>$300.000</td>
+          <td>$90.000</td>
+          <td>$80.000</td>
+          <td class="estado">Provisoria</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <script>
+    function liquidar() {
+      const agente = document.getElementById('agente').value || '2';
+      const tabla = document.getElementById('tabla').getElementsByTagName('tbody')[0];
+      const fila = tabla.insertRow();
+      fila.innerHTML = `
+        <td>${agente}</td>
+        <td>Ana Gómez</td>
+        <td>$600.000</td>
+        <td>$220.000</td>
+        <td>$380.000</td>
+        <td>$114.000</td>
+        <td>$100.000</td>
+        <td class="estado">Provisoria</td>
+      `;
+    }
+
+    function exportar() {
+      alert("Exportación realizada con éxito (simulado)");
+    }
+
+    function definitivizar() {
+      const estados = document.querySelectorAll('.estado');
+      estados.forEach(e => e.textContent = 'Definitiva');
+    }
+  </script>
+</body>
+</html>
